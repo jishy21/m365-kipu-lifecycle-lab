@@ -27,3 +27,10 @@ Explore role-based onboarding and offboarding for Microsoft 365, Kipu EMR and Ki
 
 ## Lab validation
 Use synthetic test identities only. Keep any workflow disabled until its scope and steps are reviewed. Test onboarding, offboarding, failure handling and verification before considering production.
+
+
+## Screenshot
+
+Lifecycle Workflows returned an access error in the trial. The cause is not yet confirmed.
+
+![Cropped Lifecycle Workflows access error](lifecycle-workflows-access-error.png)
