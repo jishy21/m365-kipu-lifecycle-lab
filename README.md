@@ -1,20 +1,30 @@
 # Microsoft 365 and Kipu lifecycle automation lab
 
-Status: synthetic form-to-tracker prototype tested. Provisioning and approvals are not automated.
+Status: The form-to-tracker prototype was tested. A separate lifecycle draft is Off, incomplete and untested; do not run or enable it.
+
+## Current lifecycle draft
+
+Intended sequence: HR submits a form request, HR approves, IT approves, automation onboards or offboards the person, and IT receives a success or failure notification.
+
+An Off draft combines form intake and approval gates with an onboarding/offboarding switch. It has failed placeholders and untested account-action scaffolds, not a working lifecycle automation. The draft has no runs.
+
+The onboarding scaffold maps profile information and a candidate username, but collision validation, safe credential handling and Business Standard assignment remain incomplete. Offboarding has refresh-token and sign-in-block scaffolds after failed stops; license removal, identity validation and outcome notification remain incomplete. Direct and group-inherited licenses need verified handling. Graph connection creation failed because consent is required; no Graph grant was made. No accounts were changed by this draft. The manual-flow and prototype descriptions below are historical.
+
+The shared synthetic form now feeds the Off draft and includes optional lab job title and offboarding account UPN fields. It is not for real requests.
 
 ## Goal
 Explore role-based onboarding and offboarding for Microsoft 365, Kipu EMR and Kipu Compliance using a Microsoft 365 trial lab.
 
-## Proposed flow
+## Earlier proposed flow (historical)
 1. HR enters and confirms a manual request; IT reviews it.
 2. Map the role to required access and approvals.
 3. IT carries out and verifies onboarding or offboarding in a test scope.
 4. Use a supported Kipu integration if available; otherwise use a tracked manual step.
 5. IT confirms completion on the tracking sheet and records the outcome.
 
-## Lab form prototype
+## Earlier lab form prototype (historical)
 
-A Microsoft Forms prototype collects request type, first and last name, phone number, job description, and primary job location. It is for synthetic data only and is not connected to provisioning.
+At this earlier stage, the synthetic Forms prototype collected request type, first and last name, phone number, job description and primary job location. It was not connected to provisioning.
 
 A Power Automate flow retrieves each form response and adds it to the lab Excel tracker. One synthetic Joiner test ran successfully; the tracker row contained the submitted fields. HR confirmation and IT completion fields remained blank. A synthetic Leaver test with only required fields also ran successfully; the tracker contained the request and left optional, HR confirmation, and IT completion fields blank.
 
