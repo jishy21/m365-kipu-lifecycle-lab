@@ -18,6 +18,10 @@ A Microsoft Forms prototype collects request type, first and last name, phone nu
 
 A Power Automate flow retrieves each form response and adds it to the lab Excel tracker. One synthetic Joiner test ran successfully; the tracker row contained the submitted fields. HR confirmation and IT completion fields remained blank. A synthetic Leaver test with only required fields also ran successfully; the tracker contained the request and left optional, HR confirmation, and IT completion fields blank.
 
+The synthetic form now requires an HR confirmation choice: Confirmed or Not confirmed. It is restricted to a designated HR lab responder; no invitation has been sent. A test submitted by the form owner, temporarily allowed to respond for testing, produced a successful run and a tracker row with Confirmed. This is not an HR approval.
+
+The flow is configured to log either choice; it does not gate or route unconfirmed requests. HR confirmed-by/date and IT completion are not populated automatically. A test submission made while the flow was off did not appear in the tracker; replay and failure handling are not configured.
+
 The tracker supports the planned manual handoff. Approval, notification, account provisioning and Kipu integration are not configured. No real user accounts were changed.
 
 ## Discovery
