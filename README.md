@@ -84,3 +84,8 @@ A copied flow attempted to compare the response ID with existing tracker rows be
 Follow-up: the Forms trigger response ID was numeric while the Excel row ID was text. The experiment now converts the trigger ID to text before comparing it. Replaying the same synthetic response again returned Test succeeded: Duplicate found was true and Add row was skipped. The experiment tracker still contained the two earlier ID 6 rows and no third row. This is one sequential replay, not removal of existing duplicates or proof of reliable deduplication under concurrency, pagination, or new-response cases. The experiment remained Off; the original flow was unchanged.
 
 ![Synthetic duplicate-found branch skipping the add-row action](dedup-replay-skipped.png)
+
+
+A new owner-submitted synthetic Offboarding request with Not confirmed was tested in the isolated experiment. The run succeeded and added one new ID 7 row labeled Not ready - HR not confirmed. This was not an HR decision or an account action. The experiment was returned Off; the original synthetic flow remained On. This single unique-response test and the prior sequential replay do not prove concurrency safety, pagination coverage, or recovery. The two existing duplicate ID 6 rows remain.
+
+![Unique synthetic response in the experiment tracker](dedup-unique-response.png)
