@@ -91,3 +91,12 @@ A new owner-submitted synthetic Offboarding request with Not confirmed was teste
 ![Unique synthetic response in the experiment tracker](dedup-unique-response.png)
 
 After enabling trigger concurrency control (degree 1, maximum waiting runs 10) and Excel List rows pagination (threshold 5,000) in the isolated experiment, a replay of synthetic response ID 7 succeeded. Duplicate found was true, Add a row was skipped, and the refreshed experiment tracker still contained one ID 7 row. The earlier duplicate ID 6 rows remain. This is one sequential replay, not a test of concurrent submissions, cross-flow writes, coverage beyond the threshold, atomic uniqueness, or recovery. The designer warns that trigger concurrency control cannot be turned off once enabled. The experiment remains Off; the original synthetic flow was not changed.
+
+
+## Storage-layer uniqueness experiment
+
+A separate synthetic Microsoft List has a required single-line response key with unique values enforced. In a manual UI test, the first synthetic key was accepted and a second item with the same key was rejected; one item remained.
+
+![Manual synthetic duplicate rejection](list-duplicate-rejected.png)
+
+This is a manual storage test only. The list is not connected to the form or a flow. Concurrent writes, flow error handling, retries, reconciliation and recovery have not been tested. It does not establish end-to-end idempotency or production readiness; the original Excel prototype remains unchanged.
