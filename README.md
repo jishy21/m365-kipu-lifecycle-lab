@@ -104,3 +104,8 @@ The manual UI test was a storage-only test; at that point no form or flow was co
 A separate manually triggered Power Automate flow used SharePoint Create item against the synthetic list. A new synthetic key was accepted (HTTP 201). Resubmitting the same run failed with BadRequest: duplicate values were found in Response key. The refreshed list showed one item for that key. This is one sequential replay, not a concurrency, retry, recovery, or end-to-end Forms test. The flow does not handle duplicate errors; the original form-to-tracker flow was not changed.
 
 ![Synthetic list flow duplicate replay rejected](list-flow-duplicate-rejected.png)
+
+
+A separate manually triggered copy used two parallel SharePoint Create item branches against the same synthetic List and submitted the same fresh synthetic key to both. One branch succeeded with HTTP 201; the other failed with BadRequest stating the Response key was a duplicate, so the overall run failed. The List showed one item for that key.
+
+This is one parallel-branch experiment; the displayed run durations do not prove that the writes arrived simultaneously at storage. It is not a load, retry, error-handling, recovery, or end-to-end Forms test and does not establish production readiness. The isolated copy was returned to Off; the original form-to-tracker flow was not changed.
