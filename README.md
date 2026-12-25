@@ -62,3 +62,11 @@ Automated replays of the synthetic Confirmed Joiner and Not confirmed Leaver res
 A tracker owner manually updated a replayed Confirmed synthetic row with "Simulation complete - no action", "Simulated - no provisioning", a synthetic IT label, and a test date. This replaced the readiness label on that duplicate row. It demonstrates data entry only: it was not an actual IT approval or provisioning action, and the sheet does not enforce HR confirmation or verify the person entering completion. Duplicate prevention and recovery remain unconfigured.
 
 ![Synthetic manual IT completion](synthetic-it-completion.png)
+
+## Synthetic reconciliation and manual recovery
+
+Forms showed five synthetic responses. Comparing response IDs with the tracker revealed one submission made while the flow was Off was missing, while two replayed IDs had duplicate rows. The owner manually copied the missing test response using its original ID and matching fields, and marked the IT status "Manually recovered - synthetic, no action". HR confirmed-by/date and IT completion remained blank. This was not a new HR decision, an automated replay, or account provisioning.
+
+Existing duplicate rows remain; the flow has no automatic deduplication or recovery for missed submissions. Reconciliation here was a manual synthetic exercise, not a production recovery method.
+
+![Synthetic reconciliation and manual recovery](synthetic-reconciliation.png)
