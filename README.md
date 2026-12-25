@@ -99,4 +99,8 @@ A separate synthetic Microsoft List has a required single-line response key with
 
 ![Manual synthetic duplicate rejection](list-duplicate-rejected.png)
 
-This is a manual storage test only. The list is not connected to the form or a flow. Concurrent writes, flow error handling, retries, reconciliation and recovery have not been tested. It does not establish end-to-end idempotency or production readiness; the original Excel prototype remains unchanged.
+The manual UI test was a storage-only test; at that point no form or flow was connected. Concurrent writes, flow error handling, retries, reconciliation, and recovery had not been tested. The result did not establish end-to-end idempotency or production readiness; the original Excel prototype remained unchanged.
+
+A separate manually triggered Power Automate flow used SharePoint Create item against the synthetic list. A new synthetic key was accepted (HTTP 201). Resubmitting the same run failed with BadRequest: duplicate values were found in Response key. The refreshed list showed one item for that key. This is one sequential replay, not a concurrency, retry, recovery, or end-to-end Forms test. The flow does not handle duplicate errors; the original form-to-tracker flow was not changed.
+
+![Synthetic list flow duplicate replay rejected](list-flow-duplicate-rejected.png)
