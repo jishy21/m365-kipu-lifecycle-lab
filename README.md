@@ -48,3 +48,12 @@ Use synthetic test data only. Keep provisioning workflows disabled until their s
 Lifecycle Workflows returned an access error in the trial. The cause is not yet confirmed.
 
 ![Cropped Lifecycle Workflows access error](lifecycle-workflows-access-error.png)
+
+
+## Readiness-label test
+
+The lab flow sets IT status to "Ready for IT review" when the HR confirmation choice is Confirmed, and to "Not ready - HR not confirmed" otherwise. This is a tracker label, not an approval, notification, provisioning action, or enforcement gate.
+
+Automated replays of the synthetic Confirmed Joiner and Not confirmed Leaver responses both succeeded and produced the corresponding labels in the tracker. Replaying created duplicate rows for the same response IDs; duplicate prevention and recovery are not configured. These tests were not new HR decisions.
+
+![Successful synthetic confirmed-path flow run](confirmed-readiness-flow.png)
