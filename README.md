@@ -57,3 +57,8 @@ The lab flow sets IT status to "Ready for IT review" when the HR confirmation ch
 Automated replays of the synthetic Confirmed Joiner and Not confirmed Leaver responses both succeeded and produced the corresponding labels in the tracker. Replaying created duplicate rows for the same response IDs; duplicate prevention and recovery are not configured. These tests were not new HR decisions.
 
 ![Successful synthetic confirmed-path flow run](confirmed-readiness-flow.png)
+## Manual IT completion simulation
+
+A tracker owner manually updated a replayed Confirmed synthetic row with "Simulation complete - no action", "Simulated - no provisioning", a synthetic IT label, and a test date. This replaced the readiness label on that duplicate row. It demonstrates data entry only: it was not an actual IT approval or provisioning action, and the sheet does not enforce HR confirmation or verify the person entering completion. Duplicate prevention and recovery remain unconfigured.
+
+![Synthetic manual IT completion](synthetic-it-completion.png)
