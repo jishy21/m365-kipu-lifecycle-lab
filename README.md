@@ -109,3 +109,12 @@ A separate manually triggered Power Automate flow used SharePoint Create item ag
 A separate manually triggered copy used two parallel SharePoint Create item branches against the same synthetic List and submitted the same fresh synthetic key to both. One branch succeeded with HTTP 201; the other failed with BadRequest stating the Response key was a duplicate, so the overall run failed. The List showed one item for that key.
 
 This is one parallel-branch experiment; the displayed run durations do not prove that the writes arrived simultaneously at storage. It is not a load, retry, error-handling, recovery, or end-to-end Forms test and does not establish production readiness. The isolated copy was returned to Off; the original form-to-tracker flow was not changed.
+## Synthetic list write failure triage
+
+A separate manually triggered lab copy adds a review path after the synthetic List Create item action fails or times out. Compose instructs the operator to review the run and list state before retrying rather than assuming a duplicate; a Failed Terminate follows it so the failure is not masked.
+
+With an existing synthetic key, Create item failed with a duplicate Response key error, Compose and Terminate succeeded, and the overall run remained Failed. With a fresh synthetic key, Create item succeeded, Compose and Terminate were skipped, and the refreshed list showed one item for that key.
+
+![Synthetic triage success path](synthetic-triage-success.png)
+
+These tests cover one duplicate failure and one fresh write only; timeout and other failure causes were not tested. The experiment does not automatically retry or provision accounts. The isolated triage copy was returned to Off, and the original form-to-tracker flow was not changed.
