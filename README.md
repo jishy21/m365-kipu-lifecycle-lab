@@ -1,6 +1,6 @@
 # Microsoft 365 and Kipu lifecycle automation lab
 
-Status: discovery and design. No automation has been created or run.
+Status: synthetic form-to-tracker prototype tested. Provisioning and approvals are not automated.
 
 ## Goal
 Explore role-based onboarding and offboarding for Microsoft 365, Kipu EMR and Kipu Compliance using a Microsoft 365 trial lab.
@@ -16,7 +16,9 @@ Explore role-based onboarding and offboarding for Microsoft 365, Kipu EMR and Ki
 
 A Microsoft Forms prototype collects request type, first and last name, phone number, job description, and primary job location. It is for synthetic data only and is not connected to provisioning.
 
-The tracking sheet and approval flow are not configured yet.
+A Power Automate flow retrieves each form response and adds it to the lab Excel tracker. One synthetic Joiner test ran successfully; the tracker row contained the submitted fields. HR confirmation and IT completion fields remained blank.
+
+The tracker supports the planned manual handoff. Approval, notification, account provisioning and Kipu integration are not configured. No real user accounts were changed.
 
 ## Discovery
 - The trial reports Entra ID Free. Lifecycle Workflows returned a 401 access error; the cause is not confirmed.
@@ -32,7 +34,7 @@ The tracking sheet and approval flow are not configured yet.
 - Review any additional screenshots to exclude private tenant data.
 
 ## Lab validation
-Use synthetic test identities only. Keep any workflow disabled until its scope and steps are reviewed. Test onboarding, offboarding, failure handling and verification before considering production.
+Use synthetic test data only. Keep provisioning workflows disabled until their scope and steps are reviewed. Test the leaver path, failure handling and verification before considering production.
 
 
 ## Screenshot
