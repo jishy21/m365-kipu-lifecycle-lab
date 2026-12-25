@@ -118,3 +118,10 @@ With an existing synthetic key, Create item failed with a duplicate Response key
 ![Synthetic triage success path](synthetic-triage-success.png)
 
 These tests cover one duplicate failure and one fresh write only; timeout and other failure causes were not tested. The experiment does not automatically retry or provision accounts. The isolated triage copy was returned to Off, and the original form-to-tracker flow was not changed.
+## Form-to-List receipt experiment
+
+An isolated copy of the lab form flow retrieves the synthetic response and creates a receipt in the unique-key List using the Forms response ID. It does not write to the Excel tracker or perform downstream processing. The copy was enabled only for the test and returned to Off.
+
+A synthetic form submission produced a successful run and one List receipt. A sequential resubmission of that run failed at Create item with a duplicate response-key BadRequest; the List still contained one receipt for that response. The replay is not handled as a successful no-op.
+
+This is a receipt-only experiment, not an end-to-end idempotency or recovery solution. It is not integrated into the original form-to-Excel flow. Concurrent deliveries, non-duplicate failures, retries, reconciliation and downstream completion were not established by this test.
