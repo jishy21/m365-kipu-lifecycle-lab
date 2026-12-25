@@ -70,3 +70,12 @@ Forms showed five synthetic responses. Comparing response IDs with the tracker r
 Existing duplicate rows remain; the flow has no automatic deduplication or recovery for missed submissions. Reconciliation here was a manual synthetic exercise, not a production recovery method.
 
 ![Synthetic reconciliation and manual recovery](synthetic-reconciliation.png)
+
+
+## Duplicate-prevention experiment
+
+The synthetic form now uses Onboarding and Offboarding for its title and request choices. An owner-submitted synthetic Onboarding request produced a row in a separate experiment tracker. This was not an HR approval or an account action.
+
+A copied flow attempted to compare the response ID with existing tracker rows before adding a row. Replaying the same synthetic response reported a successful run but added a second row for ID 6. The attempted check did not prevent this duplicate; the cause remains under investigation. The experiment is off, and it is not a production deduplication or recovery mechanism. The original synthetic form-to-tracker flow remains on.
+
+![Duplicate rows after synthetic replay](dedup-replay-duplicate.png)
