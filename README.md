@@ -20,6 +20,8 @@ A Power Automate flow retrieves each form response and adds it to the lab Excel 
 
 The synthetic form now requires an HR confirmation choice: Confirmed or Not confirmed. It is restricted to a designated HR lab responder; no invitation has been sent. A test submitted by the form owner, temporarily allowed to respond for testing, produced a successful run and a tracker row with Confirmed. This is not an HR approval.
 
+A second owner-submitted synthetic Leaver test selected Not confirmed. The run succeeded and the tracker recorded Not confirmed; optional, HR confirmed-by/date, and IT fields remained blank. This verifies logging only, not a gate or an actual HR approval.
+
 The flow is configured to log either choice; it does not gate or route unconfirmed requests. HR confirmed-by/date and IT completion are not populated automatically. A test submission made while the flow was off did not appear in the tracker; replay and failure handling are not configured.
 
 The tracker supports the planned manual handoff. Approval, notification, account provisioning and Kipu integration are not configured. No real user accounts were changed.
