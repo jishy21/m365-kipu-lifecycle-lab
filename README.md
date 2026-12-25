@@ -133,3 +133,14 @@ A separate lab List stores a required, unique Forms response key together with r
 One synthetic onboarding submission succeeded with HTTP 201. A sequential resubmission of that run failed at Create item with a duplicate Response key BadRequest. The refreshed All Items view showed one row for that response, with the submitted synthetic fields. The replay is not handled as a successful no-op.
 
 This test covers one initial write and one sequential replay only. It does not establish concurrent delivery behavior, failure recovery, downstream completion, approvals or account provisioning. The isolated flow was enabled for the test and returned to Off.
+
+
+## Onboarding requirements under design
+
+HR enters the request information; HR approval comes first, followed by IT approval. The existing form and tracker do not implement these approval gates.
+
+Each onboarding request needs a Microsoft 365 business license, not an administrative role. The exact plan, availability and assignment process remain to be determined.
+
+The intended email local part is lowercase first initial plus full surname. For a collision, the example uses the second person's full first name and surname: Alex Smith gets asmith first; Ava Smith would get avasmith. Separator and further collision handling are not yet specified. An existing account must not be overwritten.
+
+These are design requirements only. Approvals, address checks, account creation and licensing are not automated; named lab approvers and failure handling remain open.
