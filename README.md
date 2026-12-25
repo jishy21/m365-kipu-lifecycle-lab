@@ -125,3 +125,11 @@ An isolated copy of the lab form flow retrieves the synthetic response and creat
 A synthetic form submission produced a successful run and one List receipt. A sequential resubmission of that run failed at Create item with a duplicate response-key BadRequest; the List still contained one receipt for that response. The replay is not handled as a successful no-op.
 
 This is a receipt-only experiment, not an end-to-end idempotency or recovery solution. It is not integrated into the original form-to-Excel flow. Concurrent deliveries, non-duplicate failures, retries, reconciliation and downstream completion were not established by this test.
+## Synthetic atomic request tracker experiment
+
+
+A separate lab List stores a required, unique Forms response key together with request type, first name and last name in one Create item. An isolated copy of the form flow was retargeted to this List; the original Excel tracker flow was not changed.
+
+One synthetic onboarding submission succeeded with HTTP 201. A sequential resubmission of that run failed at Create item with a duplicate Response key BadRequest. The refreshed All Items view showed one row for that response, with the submitted synthetic fields. The replay is not handled as a successful no-op.
+
+This test covers one initial write and one sequential replay only. It does not establish concurrent delivery behavior, failure recovery, downstream completion, approvals or account provisioning. The isolated flow was enabled for the test and returned to Off.
