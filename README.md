@@ -1,16 +1,18 @@
 # Microsoft 365 and Kipu lifecycle automation lab
 
-Status: The form-to-tracker prototype was tested. A separate lifecycle draft is Off, incomplete and untested; do not run or enable it.
+Status: The form-to-tracker prototype was tested. The separate lifecycle draft is inactive, incomplete and untested; do not run or enable it. It was suspended because the owner lacks Power Automate Premium.
 
 ## Current lifecycle draft
 
-Intended sequence: HR submits a form request, HR approves, IT approves, automation onboards or offboards the person, and IT receives a success or failure notification.
+Intended sequence: HR submits a form request, HR approves, IT approves, and automation onboards or offboards the person. IT receives a success or failure notification. For now, offboarding should notify IT to remove licenses manually because Premium is unavailable.
 
-An Off draft combines form intake and approval gates with an onboarding/offboarding switch. It has failed placeholders and untested account-action scaffolds, not a working lifecycle automation. The draft has no runs.
+The draft combines form intake and approval gates with an onboarding/offboarding switch. It has failed placeholders and untested account-action scaffolds, not a working lifecycle automation. The draft has no runs.
 
-The onboarding scaffold maps profile information and a candidate username, but collision validation, safe credential handling and Business Standard assignment remain incomplete. Offboarding has refresh-token and sign-in-block scaffolds after failed stops; license removal, identity validation and outcome notification remain incomplete. Direct and group-inherited licenses need verified handling. Graph connection creation failed because consent is required; no Graph grant was made. No accounts were changed by this draft. The manual-flow and prototype descriptions below are historical.
+The onboarding scaffold maps profile information and a candidate username, but collision validation, safe credential handling and Business Standard assignment remain incomplete. Offboarding has refresh-token and sign-in-block scaffolds after failed stops. The manual license-removal notification is being drafted but is not configured, saved or tested. Identity validation and outcome notification remain incomplete. No accounts were changed by this draft.
 
-The shared synthetic form now feeds the Off draft and includes optional lab job title and offboarding account UPN fields. It is not for real requests.
+The saved license-details GET requires Premium; its removal is staged in the designer but not yet saved. The earlier manual-flow and prototype descriptions below are historical.
+
+The shared synthetic form feeds the draft and includes optional lab job title and offboarding account UPN fields. It is not for real requests.
 
 ## Goal
 Explore role-based onboarding and offboarding for Microsoft 365, Kipu EMR and Kipu Compliance using a Microsoft 365 trial lab.
