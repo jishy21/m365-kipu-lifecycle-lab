@@ -16,7 +16,7 @@ Explore role-based onboarding and offboarding for Microsoft 365, Kipu EMR and Ki
 
 A Microsoft Forms prototype collects request type, first and last name, phone number, job description, and primary job location. It is for synthetic data only and is not connected to provisioning.
 
-A Power Automate flow retrieves each form response and adds it to the lab Excel tracker. One synthetic Joiner test ran successfully; the tracker row contained the submitted fields. HR confirmation and IT completion fields remained blank.
+A Power Automate flow retrieves each form response and adds it to the lab Excel tracker. One synthetic Joiner test ran successfully; the tracker row contained the submitted fields. HR confirmation and IT completion fields remained blank. A synthetic Leaver test with only required fields also ran successfully; the tracker contained the request and left optional, HR confirmation, and IT completion fields blank.
 
 The tracker supports the planned manual handoff. Approval, notification, account provisioning and Kipu integration are not configured. No real user accounts were changed.
 
@@ -34,7 +34,7 @@ The tracker supports the planned manual handoff. Approval, notification, account
 - Review any additional screenshots to exclude private tenant data.
 
 ## Lab validation
-Use synthetic test data only. Keep provisioning workflows disabled until their scope and steps are reviewed. Test the leaver path, failure handling and verification before considering production.
+Use synthetic test data only. Keep provisioning workflows disabled until their scope and steps are reviewed. Test end-to-end joiner and leaver handling, failure handling, and verification before considering production.
 
 
 ## Screenshot
