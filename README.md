@@ -1,6 +1,6 @@
 # Microsoft 365 and Kipu lifecycle automation lab
 
-Status: The form-to-tracker prototype was tested. The separate lifecycle draft is inactive, incomplete and untested; do not run or enable it. It was suspended because the owner lacks Power Automate Premium.
+Status: The form-to-tracker prototype was tested. The separate lifecycle draft is inactive, incomplete and untested; do not run or enable it. It was suspended because lacks Power Automate Premium.
 
 ## Current lifecycle draft
 
